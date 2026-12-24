@@ -1,13 +1,10 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/core.dart';
 
 class RelationsWidget extends StatelessWidget {
-  const RelationsWidget({
-    super.key,
-    required this.relations,
-  });
+  const RelationsWidget({super.key, required this.relations});
 
   final GMediaDetailQueryData_Media_relations? relations;
 
@@ -24,10 +21,7 @@ class RelationsWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
               'Relations',
-              style: Poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-              ),
+              style: Poppins(fontSize: 20, fontWeight: FontWeight.w500),
             ),
           ),
           SizedBox(
@@ -57,7 +51,7 @@ class RelationsWidget extends StatelessWidget {
                                   'id': (relatedAnimeData?.id ?? 0).toString(),
                                   'title':
                                       relatedAnimeData?.title?.userPreferred ??
-                                          '',
+                                      '',
                                 },
                               ),
                               child: CachedNetworkImage(

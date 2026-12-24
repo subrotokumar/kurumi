@@ -1,9 +1,8 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
-import 'package:built_collection/src/list.dart' show BuiltList;
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class StatusDistributionChart extends ConsumerStatefulWidget {

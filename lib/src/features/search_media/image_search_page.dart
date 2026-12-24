@@ -1,13 +1,13 @@
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/provider/image_trace.provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class ImageSearchScreen extends ConsumerStatefulWidget {
   const ImageSearchScreen({super.key});
@@ -39,7 +39,7 @@ class _ImageSearchScreenState extends ConsumerState<ImageSearchScreen> {
       appBar: AppBar(
         leading: GestureDetector(
           onTap: () => context.pop(),
-          child: Icon(PhosphorIcons.caretLeft()),
+          child: Icon(PhosphorIcons.caretLeft),
         ),
         title: Text('Search By Screenshot'),
         titleTextStyle: Poppins(fontSize: 18, fontWeight: FontWeight.w500),
@@ -53,7 +53,7 @@ class _ImageSearchScreenState extends ConsumerState<ImageSearchScreen> {
                 child: IconButton(
                   onPressed: () =>
                       ref.read(traceImageProvider.notifier).clear(),
-                  icon: Icon(PhosphorIcons.eraser(PhosphorIconsStyle.fill)),
+                  icon: Icon(PhosphorIconsFill.eraser),
                 ),
               );
             },

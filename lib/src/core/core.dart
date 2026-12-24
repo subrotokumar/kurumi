@@ -18,3 +18,5 @@ export 'utils/anilist_markdown.dart';
 
 //* Themes
 export './themes/app_theme.dart';
+// ignore: depend_on_referenced_packages
+export 'package:built_collection/src/list.dart' show BuiltList;

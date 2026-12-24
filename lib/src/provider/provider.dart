@@ -8,13 +8,14 @@ final discoverTabProvider = StateProvider<GMediaType>(
   (ref) => GMediaType.ANIME,
 );
 
-final prefProvider =
-    FutureProvider<SharedPreferences>((ref) => SharedPreferences.getInstance());
+final prefProvider = FutureProvider<SharedPreferences>(
+  (ref) => SharedPreferences.getInstance(),
+);
 
 final sharedfPrefProvider =
     StateNotifierProvider<SharedPreferencesNotifier, SharedPreferences?>((ref) {
-  return SharedPreferencesNotifier(ref);
-});
+      return SharedPreferencesNotifier(ref);
+    });
 
 class SharedPreferencesNotifier extends StateNotifier<SharedPreferences?> {
   final Ref ref;
@@ -22,7 +23,7 @@ class SharedPreferencesNotifier extends StateNotifier<SharedPreferences?> {
     _init();
   }
 
-  _init() async {
+  Future<void> _init() async {
     state = await SharedPreferences.getInstance();
   }
 

@@ -1,12 +1,11 @@
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'package:kurumi/src/core/assets/assets.dart';
@@ -93,10 +92,7 @@ class ScheduleScreen extends StatelessWidget {
                                 curve: Curves.linear,
                               );
                             },
-                            icon: Icon(
-                              PhosphorIcons.bell(PhosphorIconsStyle.fill),
-                              size: 20,
-                            ),
+                            icon: Icon(PhosphorIconsFill.bell, size: 20),
                           ),
                         ],
                       ),

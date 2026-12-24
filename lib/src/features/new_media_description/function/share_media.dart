@@ -21,10 +21,13 @@ Future<void> shareMedia({
   final directory = (await getTemporaryDirectory()).path;
   File imgFile = File('$directory/kurumi.png');
   await imgFile.writeAsBytes(img!);
-  Share.shareXFiles(
-    [XFile('$directory/kurumi.png')],
-    subject: shareSubject ?? media?.title?.userPreferred ?? '',
-    text: shareTitle ??
-        'Link: $link\n\n${media?.description?.replaceAll('<br><br>', '\n').replaceAll('<br>', '\n').replaceAll('<b>', '').replaceAll('</b>', '').replaceAll('<i>', '').replaceAll('</i>', '').replaceAll('\n\n', '\n') ?? ''}',
+  SharePlus.instance.share(
+    ShareParams(
+      files: [XFile('$directory/kurumi.png')],
+      subject: shareSubject ?? media?.title?.userPreferred ?? '',
+      text:
+          shareTitle ??
+          'Link: $link\n\n${media?.description?.replaceAll('<br><br>', '\n').replaceAll('<br>', '\n').replaceAll('<b>', '').replaceAll('</b>', '').replaceAll('<i>', '').replaceAll('</i>', '').replaceAll('\n\n', '\n') ?? ''}',
+    ),
   );
 }

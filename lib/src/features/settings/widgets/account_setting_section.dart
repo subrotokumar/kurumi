@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icon.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class AccountSettingSection extends StatelessWidget {
-  const AccountSettingSection({
-    super.key,
-  });
+  const AccountSettingSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +15,7 @@ class AccountSettingSection extends StatelessWidget {
       title: const ListTile(
         leading: Text(
           ' Account',
-          style: TextStyle(
-            fontWeight: FontWeight.w400,
-            fontSize: 18,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w400, fontSize: 18),
         ),
       ),
       children: [
@@ -38,9 +33,10 @@ class AccountSettingSection extends StatelessWidget {
             children: [
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                )),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
                 onPressed: () async => await launchUrlString(
                   'https://anilist.co/settings',
                   mode: LaunchMode.externalApplication,
@@ -50,9 +46,10 @@ class AccountSettingSection extends StatelessWidget {
               ),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                )),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
                 onPressed: () async => await launchUrlString(
                   'https://anilist.co/settings/account',
                   mode: LaunchMode.externalApplication,
@@ -62,9 +59,10 @@ class AccountSettingSection extends StatelessWidget {
               ),
               ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                )),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
                 onPressed: () async => await launchUrlString(
                   'https://anilist.co/settings/media',
                   mode: LaunchMode.externalApplication,

@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/news/news_detail_screen.dart';
@@ -24,7 +24,7 @@ class _NewsScreenState extends ConsumerState<NewsScreen> {
     refresh();
   }
 
-  refresh() async {
+  Future<void> refresh() async {
     await Future.delayed(1.seconds);
     ref.invalidate(newsProvider);
   }

@@ -1,6 +1,6 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -8,7 +8,7 @@ import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/anilist_tracking/anilist_tracking.widget.dart';
 import 'package:kurumi/src/features/new_media_description/function/share_media.dart';
 import 'package:kurumi/src/provider/provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -180,22 +180,22 @@ class MediaHeaderSection extends ConsumerWidget {
                     ),
                     icon: switch (data?.mediaListEntry?.status) {
                       GMediaListStatus.CURRENT => Icon(
-                        PhosphorIcons.play(PhosphorIconsStyle.fill),
+                        PhosphorIconsFill.play,
                         color: col,
                         size: 18,
                       ),
                       GMediaListStatus.COMPLETED => Icon(
-                        PhosphorIcons.checkFat(PhosphorIconsStyle.fill),
+                        PhosphorIconsFill.checkFat,
                         color: col,
                         size: 18,
                       ),
                       GMediaListStatus.PLANNING => Icon(
-                        PhosphorIcons.planet(PhosphorIconsStyle.fill),
+                        PhosphorIconsFill.planet,
                         color: col,
                         size: 18,
                       ),
                       GMediaListStatus.DROPPED => Icon(
-                        PhosphorIcons.trash(PhosphorIconsStyle.fill),
+                        PhosphorIconsFill.trash,
                         color: col,
                         size: 18,
                       ),
@@ -205,11 +205,7 @@ class MediaHeaderSection extends ConsumerWidget {
                       GMediaListStatus.REPEATING => Icon(
                         PhosphorIconsBold.repeat,
                       ),
-                      _ => Icon(
-                        PhosphorIcons.plus(PhosphorIconsStyle.bold),
-                        color: col,
-                        size: 18,
-                      ),
+                      _ => Icon(PhosphorIconsBold.plus, color: col, size: 18),
                     },
                   );
                 },
@@ -321,7 +317,7 @@ class MediaHeaderSection extends ConsumerWidget {
                     );
                   },
                 ),
-                icon: Icon(PhosphorIcons.shareNetwork(), size: 20),
+                icon: Icon(PhosphorIcons.shareNetwork, size: 20),
               ),
               const SizedBox(width: 5),
               IconButton(
@@ -381,11 +377,11 @@ class MediaHeaderSection extends ConsumerWidget {
                 },
                 icon: data?.isFavourite ?? false
                     ? Icon(
-                        PhosphorIcons.heart(PhosphorIconsStyle.fill),
+                        PhosphorIconsFill.heart,
                         color: Colors.pink,
                         size: 20,
                       )
-                    : Icon(PhosphorIcons.heart(), size: 20),
+                    : Icon(PhosphorIcons.heart, size: 20),
               ),
             ],
           ),

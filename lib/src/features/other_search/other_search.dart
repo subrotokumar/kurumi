@@ -1,7 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -20,7 +20,7 @@ final _titleStyle = TextStyle(
     Shadow(color: Colors.black, blurRadius: 1.5, offset: Offset(1, 0)),
     Shadow(color: Colors.black, blurRadius: 1.5, offset: Offset(0, 1)),
     Shadow(color: Colors.black, blurRadius: 1.5, offset: Offset(-1, 0)),
-    Shadow(color: Colors.black, blurRadius: 1.5, offset: Offset(0, -1))
+    Shadow(color: Colors.black, blurRadius: 1.5, offset: Offset(0, -1)),
   ],
 );
 
@@ -121,8 +121,9 @@ class CharacterSearchTab extends ConsumerWidget {
         } else {
           return GridView.builder(
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16)
-                .copyWith(top: 8, bottom: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+            ).copyWith(top: 8, bottom: 20),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: isTablet ? 4 : 3,
               childAspectRatio: 2 / 2.5,
@@ -131,8 +132,9 @@ class CharacterSearchTab extends ConsumerWidget {
             ),
             itemCount: response?.data?.Page?.characters?.length ?? 0,
             itemBuilder: (context, index) {
-              final character =
-                  response?.data?.Page?.characters?.elementAt(index);
+              final character = response?.data?.Page?.characters?.elementAt(
+                index,
+              );
               return GestureDetector(
                 onTap: () => CharacterDetailRoute(
                   id: character?.id ?? -1,
@@ -200,8 +202,9 @@ class StaffSearchTab extends ConsumerWidget {
         } else {
           return GridView.builder(
             shrinkWrap: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16)
-                .copyWith(top: 8, bottom: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+            ).copyWith(top: 8, bottom: 20),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: isTablet ? 4 : 3,
               childAspectRatio: 2 / 2.5,
@@ -261,16 +264,15 @@ class StaffSearchTab extends ConsumerWidget {
 }
 
 class LoadingGridView extends StatelessWidget {
-  const LoadingGridView({
-    super.key,
-  });
+  const LoadingGridView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
       shrinkWrap: true,
-      padding: const EdgeInsets.symmetric(horizontal: 16)
-          .copyWith(top: 8, bottom: 20),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 16,
+      ).copyWith(top: 8, bottom: 20),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: isTablet ? 4 : 3,
         childAspectRatio: 2 / 2.5,

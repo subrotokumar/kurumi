@@ -1,16 +1,13 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/profile/widgets/high_light_widget.dart';
 import 'package:kurumi/src/features/profile/widgets/overview_section.dart';
 
 class GenreOverview extends StatelessWidget {
-  const GenreOverview({
-    super.key,
-    required this.widget,
-  });
+  const GenreOverview({super.key, required this.widget});
 
   final OverviewSection widget;
 

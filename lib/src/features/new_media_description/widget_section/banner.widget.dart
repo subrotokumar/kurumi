@@ -1,9 +1,9 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/core.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import 'package:kurumi/src/features/new_media_description/widgets/moving_media_banner.dart';
 import 'package:kurumi/src/provider/provider.dart';
@@ -72,16 +72,13 @@ class BannerAppBar extends ConsumerWidget {
                       side: const BorderSide(color: Colors.white12, width: 0.5),
                     ),
                     onPressed: () => context.pop(),
-                    icon: Icon(
-                      PhosphorIcons.arrowUpLeft(PhosphorIconsStyle.regular),
-                      size: 25.0,
-                    ),
+                    icon: Icon(PhosphorIconsRegular.arrowUpLeft, size: 25.0),
                   ),
                   const Spacer(),
                   IconButton(
                     onPressed: () => Scaffold.of(context).openEndDrawer(),
                     icon: Icon(
-                      PhosphorIcons.sidebar(PhosphorIconsStyle.regular),
+                      PhosphorIconsRegular.sidebar,
                       color: Colors.white,
                     ),
                   ),
@@ -119,10 +116,7 @@ class StatDistributionIcon extends StatelessWidget {
           },
         );
       },
-      icon: Icon(
-        PhosphorIcons.chartPieSlice(PhosphorIconsStyle.regular),
-        size: size ?? 25.0,
-      ),
+      icon: Icon(PhosphorIconsRegular.chartPieSlice, size: size ?? 25.0),
     );
   }
 }

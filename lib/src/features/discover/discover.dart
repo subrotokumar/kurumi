@@ -1,7 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 import 'package:anilist/anilist.dart';
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -16,7 +16,7 @@ import 'package:kurumi/src/features/discover/widgets/top_100_media.widget.dart';
 import 'package:kurumi/src/features/discover/widgets/trending_media.widget.dart';
 import 'package:kurumi/src/features/discover/widgets/upcoming_season_anime.dart';
 import 'package:kurumi/src/provider/provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class DiscoverTab extends ConsumerStatefulWidget {
   const DiscoverTab({super.key});
@@ -200,9 +200,6 @@ class SubTabWidget extends StatelessWidget {
           Builder(
             builder: (context) {
               final iconWidth = isSmartwatch ? 20.0 : 28.0;
-              final iconStyle = isSmartwatch
-                  ? PhosphorIconsStyle.bold
-                  : PhosphorIconsStyle.regular;
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -220,7 +217,7 @@ class SubTabWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(6.0),
                         child: Icon(
-                          PhosphorIcons.shootingStar(iconStyle),
+                          PhosphorIconsBold.shootingStar,
                           size: iconWidth,
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
@@ -246,7 +243,7 @@ class SubTabWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(6.0),
                         child: Icon(
-                          PhosphorIcons.notification(iconStyle),
+                          PhosphorIconsBold.notification,
                           size: iconWidth,
                           color: Colors.white.withValues(alpha: .9),
                         ),
@@ -272,7 +269,7 @@ class SubTabWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(6.0),
                         child: Icon(
-                          PhosphorIcons.calendar(iconStyle),
+                          PhosphorIconsBold.calendar,
                           size: iconWidth,
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
@@ -300,7 +297,7 @@ class SubTabWidget extends StatelessWidget {
                           child: Padding(
                             padding: const EdgeInsets.all(6.0),
                             child: Icon(
-                              PhosphorIcons.listMagnifyingGlass(iconStyle),
+                              PhosphorIconsBold.listMagnifyingGlass,
                               size: iconWidth,
                               color: Colors.white.withValues(alpha: 0.9),
                             ),
@@ -333,7 +330,7 @@ class SubTabWidget extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.all(6.0),
                               child: Icon(
-                                PhosphorIcons.images(iconStyle),
+                                PhosphorIconsBold.images,
                                 size: iconWidth,
                                 color: Colors.white.withValues(alpha: 0.9),
                               ),
@@ -357,7 +354,7 @@ class SubTabWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(6.0),
                         child: Icon(
-                          PhosphorIcons.bowlFood(iconStyle),
+                          PhosphorIconsBold.bowlFood,
                           size: iconWidth,
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
@@ -379,7 +376,7 @@ class SubTabWidget extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(6.0),
                         child: Icon(
-                          PhosphorIcons.newspaper(iconStyle),
+                          PhosphorIconsBold.newspaper,
                           size: iconWidth,
                           color: Colors.white.withValues(alpha: 0.9),
                         ),

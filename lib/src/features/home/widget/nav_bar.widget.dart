@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/utils/utils.functions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kurumi/src/features/home/homepage.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 
 class NavBar extends ConsumerStatefulWidget {
@@ -61,6 +60,13 @@ class _NavBarState extends ConsumerState<NavBar> {
       PhosphorIcons.bell,
       PhosphorIcons.user,
     ];
+    final iconsFill = [
+      PhosphorIconsFill.house,
+      PhosphorIconsFill.cat,
+      PhosphorIconsFill.notebook,
+      PhosphorIconsFill.bell,
+      PhosphorIconsFill.user,
+    ];
     return AnimatedSlide(
       duration: const Duration(milliseconds: 300),
       offset: isNavVisible ? Offset.zero : const Offset(0, 2),
@@ -70,15 +76,22 @@ class _NavBarState extends ConsumerState<NavBar> {
         child: SizedBox(
           width: isTablet ? 350 : width - 60,
           child: LiquidGlassLayer(
-            settings: LiquidGlassSettings(blur: 4, glassColor: Colors.black26),
+            settings: LiquidGlassSettings.ios27RegularDark(frost: 1),
             child: LiquidGlass(
               shape: LiquidRoundedSuperellipse(borderRadius: 30),
               child: Container(
+                color: Colors.black54,
                 padding: EdgeInsets.all(2),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    // IconButton(
+                    //   icon: Icon(Icons.catching_pokemon),
+                    //   onPressed: () {
+                    //     NotificationService.fetch(checkLast: false);
+                    //   },
+                    // ),
                     for (int i = 0; i < 5; i++)
                       Builder(
                         builder: (context) {
@@ -97,11 +110,9 @@ class _NavBarState extends ConsumerState<NavBar> {
                             ),
                             iconSize: 24,
                             isSelected: isActive,
-                            selectedIcon: Icon(
-                              icons.elementAt(i)(PhosphorIconsStyle.fill),
-                            ),
+                            selectedIcon: Icon(iconsFill.elementAt(i)),
                             color: Colors.white,
-                            icon: Icon(icons.elementAt(i)()),
+                            icon: Icon(icons.elementAt(i)),
                           );
                         },
                       ),

@@ -1,5 +1,5 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
@@ -43,8 +43,10 @@ class EpisodeCountDistributionChart extends StatelessWidget {
                   primaryXAxis: const CategoryAxis(),
                   tooltipBehavior: TooltipBehavior(enable: true),
                   series: [
-                    ColumnSeries<GProfileData_Viewer_statistics_anime_lengths?,
-                        String>(
+                    ColumnSeries<
+                      GProfileData_Viewer_statistics_anime_lengths?,
+                      String
+                    >(
                       dataSource: dataset,
                       pointColorMapper: (datum, index) =>
                           colorList.elementAt(index),

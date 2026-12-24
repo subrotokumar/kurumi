@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/assets/assets.dart';
 import 'package:kurumi/src/core/constants/properties.dart';
 import 'package:kurumi/src/core/routes/router.dart';

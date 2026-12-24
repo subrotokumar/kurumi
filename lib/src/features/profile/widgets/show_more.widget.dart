@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ferry/ferry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ShowMoreWidget extends StatelessWidget {
   const ShowMoreWidget({super.key, this.response, required this.onPressed});
@@ -14,7 +14,8 @@ class ShowMoreWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: CachedNetworkImage(
-        imageUrl: response?.data?.Viewer?.avatar?.medium ??
+        imageUrl:
+            response?.data?.Viewer?.avatar?.medium ??
             response?.data?.Viewer?.avatar?.large ??
             '',
         imageBuilder: (context, imageProvider) => Container(
@@ -22,10 +23,7 @@ class ShowMoreWidget extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            image: DecorationImage(
-              image: imageProvider,
-              fit: BoxFit.cover,
-            ),
+            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
           ),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),

@@ -1,5 +1,5 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/core.dart';
 
 class TagSection extends StatefulWidget {

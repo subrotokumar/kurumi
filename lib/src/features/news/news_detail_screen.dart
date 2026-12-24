@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -45,7 +45,9 @@ class NewsDetailScreenState extends ConsumerState<NewsDetailScreen> {
             visible: widget.data.link != null,
             child: IconButton(
               onPressed: () {
-                Share.shareUri(Uri.parse(widget.data.link ?? ''));
+                SharePlus.instance.share(
+                  ShareParams(uri: Uri.parse(widget.data.link ?? '')),
+                );
               },
               icon: const Icon(Icons.ios_share_rounded, color: Colors.white54),
             ),

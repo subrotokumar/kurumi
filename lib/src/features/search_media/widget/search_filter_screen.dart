@@ -1,11 +1,10 @@
 // ignore_for_file: curly_braces_in_flow_control_structures
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/search_media/studio_selector_page.dart';
@@ -637,10 +636,7 @@ class _StudioSelectorState extends State<StudioSelector> {
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    child: Icon(
-                      PhosphorIcons.plus(PhosphorIconsStyle.bold),
-                      size: 20,
-                    ),
+                    child: Icon(PhosphorIconsBold.plus, size: 20),
                   ),
                   const SizedBox(width: 10),
                   Text(

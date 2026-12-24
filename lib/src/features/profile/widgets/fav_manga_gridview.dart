@@ -1,7 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ferry/ferry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,23 +42,26 @@ class FavMangaGridView extends StatelessWidget {
         // scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           if (index == itemCount - 1 && paginate) {
-            return Consumer(builder: (context, ref, child) {
-              return ShowMoreWidget(
-                onPressed: () {
-                  ref.read(pageIndicator.notifier).state = 1;
-                  context.pushNamed(
-                    AppRouteConstant.FavAnimeScreen.name,
-                    pathParameters: {
-                      'username': response?.data?.Viewer?.name ??
-                          response?.data?.Viewer?.name ??
-                          'profile',
-                    },
-                    extra: 1,
-                  );
-                },
-                response: response,
-              );
-            });
+            return Consumer(
+              builder: (context, ref, child) {
+                return ShowMoreWidget(
+                  onPressed: () {
+                    ref.read(pageIndicator.notifier).state = 1;
+                    context.pushNamed(
+                      AppRouteConstant.FavAnimeScreen.name,
+                      pathParameters: {
+                        'username':
+                            response?.data?.Viewer?.name ??
+                            response?.data?.Viewer?.name ??
+                            'profile',
+                      },
+                      extra: 1,
+                    );
+                  },
+                  response: response,
+                );
+              },
+            );
           } else {
             final data = response?.data?.Viewer?.favourites?.manga?.nodes
                 ?.elementAt(index);

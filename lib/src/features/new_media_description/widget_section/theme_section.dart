@@ -1,12 +1,12 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/new_media_description/provider/theme_provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class ThemeSection extends StatelessWidget {
   const ThemeSection({super.key, required this.data});
@@ -26,7 +26,7 @@ class ThemeSection extends StatelessWidget {
               shape: const RoundedRectangleBorder(side: BorderSide.none),
               initiallyExpanded: false,
               tilePadding: const EdgeInsets.only(right: 10),
-              trailing: Icon(PhosphorIcons.musicNote(), color: Colors.white)
+              trailing: Icon(PhosphorIcons.musicNote, color: Colors.white)
                   .animate(onComplete: (c) => c.repeat())
                   .rotate(delay: 3.seconds, duration: 2.seconds),
               title: const Text(

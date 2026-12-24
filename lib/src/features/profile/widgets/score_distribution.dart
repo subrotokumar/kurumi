@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:anilist/anilist.dart';
 // ignore: depend_on_referenced_packages
-import 'package:built_collection/src/list.dart' show BuiltList;
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class ScoreDistributionChart extends ConsumerStatefulWidget {
@@ -57,8 +56,10 @@ class _ScoreDistributionChartState
                   primaryXAxis: const CategoryAxis(),
                   tooltipBehavior: TooltipBehavior(enable: true),
                   series: [
-                    ColumnSeries<GProfileData_Viewer_statistics_anime_scores?,
-                        String>(
+                    ColumnSeries<
+                      GProfileData_Viewer_statistics_anime_scores?,
+                      String
+                    >(
                       dataSource: data,
                       pointColorMapper: (datum, index) =>
                           colorList.elementAt(index),

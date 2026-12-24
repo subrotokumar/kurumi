@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/post/models/filter_state.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class PostFilterDialog extends ConsumerStatefulWidget {
   final PostFilterState state;
@@ -30,11 +30,7 @@ class PostFilterDialogState extends ConsumerState<PostFilterDialog> {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            PhosphorIcons.slidersHorizontal(),
-            size: 40,
-            color: Colors.orange,
-          ),
+          Icon(PhosphorIcons.slidersHorizontal, size: 40, color: Colors.orange),
           Gap(30),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,

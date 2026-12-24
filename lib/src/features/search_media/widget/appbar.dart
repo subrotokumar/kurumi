@@ -1,5 +1,5 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/enum/enum.dart';
 import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/core/themes/app_theme.dart';
@@ -26,9 +26,7 @@ class SearchAppBar extends StatelessWidget {
     return SafeArea(
       child: Container(
         height: 55,
-        decoration: BoxDecoration(
-          color: AppTheme.background,
-        ),
+        decoration: BoxDecoration(color: AppTheme.background),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -71,8 +69,10 @@ class SearchAppBar extends StatelessWidget {
                 extra: (),
               ),
               child: IconButton(
-                visualDensity:
-                    const VisualDensity(horizontal: -4, vertical: -2),
+                visualDensity: const VisualDensity(
+                  horizontal: -4,
+                  vertical: -2,
+                ),
                 onPressed: () => toggleBottmSheet(),
                 icon: Icon(
                   switch (filterCount) {
@@ -80,9 +80,10 @@ class SearchAppBar extends StatelessWidget {
                     2 => Icons.filter_2_rounded,
                     3 => Icons.filter_3_rounded,
                     4 => Icons.filter_4_rounded,
-                    _ => view.first == SearchView.LIST
-                        ? Icons.menu
-                        : Icons.grid_4x4_rounded,
+                    _ =>
+                      view.first == SearchView.LIST
+                          ? Icons.menu
+                          : Icons.grid_4x4_rounded,
                   },
                   size: 25,
                   color: mediaType.first == GMediaType.ANIME

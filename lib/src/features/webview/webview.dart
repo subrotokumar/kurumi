@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,17 +27,7 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
   bool isNavVisible = true;
 
   InAppWebViewController? webViewController;
-  InAppWebViewGroupOptions options = InAppWebViewGroupOptions(
-      crossPlatform: InAppWebViewOptions(
-        useShouldOverrideUrlLoading: true,
-        mediaPlaybackRequiresUserGesture: false,
-      ),
-      android: AndroidInAppWebViewOptions(
-        useHybridComposition: true,
-      ),
-      ios: IOSInAppWebViewOptions(
-        allowsInlineMediaPlayback: true,
-      ));
+  InAppWebViewSettings options = InAppWebViewSettings();
 
   late PullToRefreshController pullToRefreshController;
   late String url;
@@ -49,15 +39,14 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
     url = widget.url;
     super.initState();
     pullToRefreshController = PullToRefreshController(
-      options: PullToRefreshOptions(
-        color: Colors.blue,
-      ),
+      settings: PullToRefreshSettings(color: Colors.blue),
       onRefresh: () async {
         if (Platform.isAndroid) {
           webViewController?.reload();
         } else if (Platform.isIOS) {
           webViewController?.loadUrl(
-              urlRequest: URLRequest(url: await webViewController?.getUrl()));
+            urlRequest: URLRequest(url: await webViewController?.getUrl()),
+          );
         }
       },
     );
@@ -138,7 +127,7 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
                       child: InAppWebView(
                         key: webViewKey,
                         initialUrlRequest: URLRequest(url: WebUri(url)),
-                        initialOptions: options,
+                        initialSettings: options,
                         pullToRefreshController: pullToRefreshController,
                         onWebViewCreated: (controller) {
                           webViewController = controller;
@@ -149,35 +138,36 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
                             urlController.text = this.url;
                           });
                         },
-                        androidOnPermissionRequest:
-                            (controller, origin, resources) async {
-                          return PermissionRequestResponse(
-                              resources: resources,
-                              action: PermissionRequestResponseAction.GRANT);
-                        },
+                        onPermissionRequest:
+                            (controller, permissionRequest) async {
+                              return PermissionResponse(
+                                resources: permissionRequest.resources,
+                                action: PermissionResponseAction.GRANT,
+                              );
+                            },
                         shouldOverrideUrlLoading:
                             (controller, navigationAction) async {
-                          var uri = navigationAction.request.url!;
+                              var uri = navigationAction.request.url!;
 
-                          if (![
-                            "http",
-                            "https",
-                            "file",
-                            "chrome",
-                            "data",
-                            "javascript",
-                            "about"
-                          ].contains(uri.scheme)) {
-                            if (await canLaunchUrl(uri)) {
-                              // Launch the App
-                              await launchUrl(uri);
-                              // and cancel the request
-                              return NavigationActionPolicy.CANCEL;
-                            }
-                          }
+                              if (![
+                                "http",
+                                "https",
+                                "file",
+                                "chrome",
+                                "data",
+                                "javascript",
+                                "about",
+                              ].contains(uri.scheme)) {
+                                if (await canLaunchUrl(uri)) {
+                                  // Launch the App
+                                  await launchUrl(uri);
+                                  // and cancel the request
+                                  return NavigationActionPolicy.CANCEL;
+                                }
+                              }
 
-                          return NavigationActionPolicy.ALLOW;
-                        },
+                              return NavigationActionPolicy.ALLOW;
+                            },
                         onLoadStop: (controller, url) async {
                           pullToRefreshController.endRefreshing();
                           setState(() {
@@ -185,7 +175,7 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
                             urlController.text = this.url;
                           });
                         },
-                        onLoadError: (controller, url, code, message) {
+                        onReceivedError: (controller, request, error) {
                           pullToRefreshController.endRefreshing();
                         },
                         onProgressChanged: (controller, progress) {
@@ -199,11 +189,11 @@ class _InAppWebviewState extends ConsumerState<InAppWebview> {
                         },
                         onUpdateVisitedHistory:
                             (controller, url, androidIsReload) {
-                          setState(() {
-                            this.url = url.toString();
-                            urlController.text = this.url;
-                          });
-                        },
+                              setState(() {
+                                this.url = url.toString();
+                                urlController.text = this.url;
+                              });
+                            },
                         onConsoleMessage: (controller, consoleMessage) {
                           log.d(consoleMessage);
                         },

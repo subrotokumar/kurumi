@@ -1,7 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/discover/widgets/top_100_media.widget.dart';
@@ -88,10 +88,7 @@ class NextSeasonAnimme extends StatelessWidget {
                       highlightColor: Colors.black12,
                       child: const Card(
                         margin: EdgeInsets.symmetric(horizontal: 5),
-                        child: SizedBox(
-                          height: 120,
-                          width: 100,
-                        ),
+                        child: SizedBox(height: 120, width: 100),
                       ),
                     ),
                   ),
@@ -115,20 +112,21 @@ class NextSeasonAnimme extends StatelessWidget {
                             'id': (data?.elementAt(index)?.id ?? 0).toString(),
                             'title':
                                 data?.elementAt(index)?.title?.userPreferred ??
-                                    '',
+                                '',
                           },
                         ),
                         child: Column(
                           children: [
                             ClipRRect(
                               borderRadius: BorderRadius.circular(
-                                  discoverPageImageRadius),
+                                discoverPageImageRadius,
+                              ),
                               child: CachedNetworkImage(
                                 height: 130,
                                 width: 100,
                                 imageUrl:
                                     data?.elementAt(index)?.coverImage?.large ??
-                                        '',
+                                    '',
                                 fit: BoxFit.cover,
                                 errorWidget: (context, url, error) =>
                                     Container(),

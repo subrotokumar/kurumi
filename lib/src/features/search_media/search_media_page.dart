@@ -2,7 +2,7 @@
 
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/enum/enum.dart';
 import 'package:kurumi/src/core/routes/router.dart';
@@ -11,7 +11,7 @@ import 'package:kurumi/src/core/utils/utils.functions.dart';
 import 'package:kurumi/src/features/search_media/components/media_grid_view.dart';
 import 'package:kurumi/src/features/search_media/components/media_list_view.dart';
 import 'package:kurumi/src/provider/provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class SearchMedia extends ConsumerStatefulWidget {
   const SearchMedia({
@@ -79,8 +79,9 @@ class _SearchMediaState extends ConsumerState<SearchMedia> {
       GMediaSeason?,
       Set<String>,
       Set<String>,
-      Set<String>
-    )? data = await context.pushNamed(
+      Set<String>,
+    )?
+    data = await context.pushNamed(
       AppRouteConstant.SearchFilterScreen.name,
       extra: (mediaType, seasonYear, season, tags, genres, studio),
     );
@@ -96,84 +97,86 @@ class _SearchMediaState extends ConsumerState<SearchMedia> {
   }
 
   Widget get searchAppBar => SafeArea(
-        child: Container(
-          height: 55,
-          decoration: BoxDecoration(
-            color: AppTheme.background,
+    child: Container(
+      height: 55,
+      decoration: BoxDecoration(color: AppTheme.background),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          IconButton(
+            padding: const EdgeInsets.all(0),
+            icon: const Icon(PhosphorIconsBold.caretLeft),
+            onPressed: () => context.pop(),
+            color: Colors.grey,
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              IconButton(
-                padding: const EdgeInsets.all(0),
-                icon: const Icon(PhosphorIconsBold.caretLeft),
-                onPressed: () => context.pop(),
-                color: Colors.grey,
-              ),
-              Flexible(
-                child: TextField(
-                  controller: textEditingController,
-                  onSubmitted: (v) => setState(() {}),
-                  decoration: InputDecoration(
-                    hintText: 'What are you looking for?',
-                    hintStyle: const TextStyle(color: Colors.grey),
-                    border: InputBorder.none,
-                    isDense: false,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 15),
-                    suffixIcon: IconButton(
-                      onPressed: () {
-                        textEditingController.value = TextEditingValue(
-                          text: '',
-                          selection: TextSelection.fromPosition(
-                            const TextPosition(offset: 0),
-                          ),
-                        );
-                      },
-                      icon: const Icon(
-                        PhosphorIconsBold.backspace,
-                        size: 20,
-                        color: Colors.grey,
+          Flexible(
+            child: TextField(
+              controller: textEditingController,
+              onSubmitted: (v) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: 'What are you looking for?',
+                hintStyle: const TextStyle(color: Colors.grey),
+                border: InputBorder.none,
+                isDense: false,
+                contentPadding: const EdgeInsets.symmetric(vertical: 15),
+                suffixIcon: IconButton(
+                  onPressed: () {
+                    textEditingController.value = TextEditingValue(
+                      text: '',
+                      selection: TextSelection.fromPosition(
+                        const TextPosition(offset: 0),
                       ),
-                    ),
+                    );
+                  },
+                  icon: const Icon(
+                    PhosphorIconsBold.backspace,
+                    size: 20,
+                    color: Colors.grey,
                   ),
                 ),
               ),
-              IconButton(
-                visualDensity:
-                    const VisualDensity(horizontal: -4, vertical: -2),
-                onPressed: applyFilter,
-                icon: Consumer(builder: (context, ref, child) {
-                  final view =
-                      ref.watch(sharedfPrefProvider.notifier).defaultSearchView;
-                  return Icon(
-                    switch (filterCount) {
-                      1 => Icons.filter_1_rounded,
-                      2 => Icons.filter_2_rounded,
-                      3 => Icons.filter_3_rounded,
-                      4 => Icons.filter_4_rounded,
-                      _ => view == SearchView.LIST
+            ),
+          ),
+          IconButton(
+            visualDensity: const VisualDensity(horizontal: -4, vertical: -2),
+            onPressed: applyFilter,
+            icon: Consumer(
+              builder: (context, ref, child) {
+                final view = ref
+                    .watch(sharedfPrefProvider.notifier)
+                    .defaultSearchView;
+                return Icon(
+                  switch (filterCount) {
+                    1 => Icons.filter_1_rounded,
+                    2 => Icons.filter_2_rounded,
+                    3 => Icons.filter_3_rounded,
+                    4 => Icons.filter_4_rounded,
+                    _ =>
+                      view == SearchView.LIST
                           ? Icons.view_list
                           : Icons.grid_view_rounded,
-                    },
-                    size: 25,
-                    color: mediaType == GMediaType.ANIME
-                        ? Colors.blue
-                        : Colors.green,
-                  );
-                }),
-              ),
-              const SizedBox(width: 6),
-            ],
+                  },
+                  size: 25,
+                  color: mediaType == GMediaType.ANIME
+                      ? Colors.blue
+                      : Colors.green,
+                );
+              },
+            ),
           ),
-        ),
-      );
+          const SizedBox(width: 6),
+        ],
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     Size size = mq.size;
-    final bottomSearchBarSetting =
-        ref.watch(sharedfPrefProvider.notifier).bottomSearchBar;
+    final bottomSearchBarSetting = ref
+        .watch(sharedfPrefProvider.notifier)
+        .bottomSearchBar;
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
@@ -196,8 +199,9 @@ class _SearchMediaState extends ConsumerState<SearchMedia> {
             width: size.width,
             child: Consumer(
               builder: (context, ref, error) {
-                final view =
-                    ref.watch(sharedfPrefProvider.notifier).defaultSearchView;
+                final view = ref
+                    .watch(sharedfPrefProvider.notifier)
+                    .defaultSearchView;
                 final client = ref.watch(clientProvider);
                 return Operation(
                   client: client!,
@@ -207,10 +211,12 @@ class _SearchMediaState extends ConsumerState<SearchMedia> {
                           ? textEditingController.text
                           : null
                       ..vars.type = mediaType
-                      ..vars.season =
-                          mediaType == GMediaType.ANIME ? season : null
-                      ..vars.seasonYear =
-                          mediaType == GMediaType.ANIME ? seasonYear : null
+                      ..vars.season = mediaType == GMediaType.ANIME
+                          ? season
+                          : null
+                      ..vars.seasonYear = mediaType == GMediaType.ANIME
+                          ? seasonYear
+                          : null
                       ..vars.formatIn = null
                       ..vars.genreNotIn = null
                       ..vars.tagNotIn = null;

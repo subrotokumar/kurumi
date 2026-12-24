@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class MovingBanner extends StatefulWidget {
@@ -25,7 +25,7 @@ class _MovingBannerState extends State<MovingBanner> {
     init();
   }
 
-  init() async {
+  Future<void> init() async {
     await Future.delayed(500.milliseconds);
     scrollController.addListener(() {
       if (scrollController.position.atEdge) {
@@ -74,7 +74,8 @@ class _MovingBannerState extends State<MovingBanner> {
               errorWidget: (context, url, error) => CachedNetworkImage(
                 height: 120,
                 width: 100,
-                imageUrl: widget.data?.coverImage?.extraLarge ??
+                imageUrl:
+                    widget.data?.coverImage?.extraLarge ??
                     widget.data?.coverImage?.large ??
                     '',
                 fit: BoxFit.cover,
@@ -93,7 +94,8 @@ class _MovingBannerState extends State<MovingBanner> {
                 errorWidget: (context, url, error) => CachedNetworkImage(
                   // height: 120,
                   // width: 100,
-                  imageUrl: widget.data?.coverImage?.extraLarge ??
+                  imageUrl:
+                      widget.data?.coverImage?.extraLarge ??
                       widget.data?.coverImage?.large ??
                       '',
                   fit: BoxFit.cover,

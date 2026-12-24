@@ -1,13 +1,10 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/core.dart';
 
 class RecommendationWidget extends StatelessWidget {
-  const RecommendationWidget({
-    this.data,
-    super.key,
-  });
+  const RecommendationWidget({this.data, super.key});
   final GMediaDetailQueryData_Page? data;
 
   @override
@@ -32,22 +29,22 @@ class RecommendationWidget extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
                   'Recommendations',
-                  style: Poppins(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: Poppins(fontSize: 20, fontWeight: FontWeight.w500),
                 ),
               ),
               SizedBox(
                 height: 200,
                 child: ListView.builder(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 10,
+                  ),
                   scrollDirection: Axis.horizontal,
                   itemCount: recommendedData?.length ?? 0,
                   itemBuilder: (context, index) {
-                    final recommendAnimeData =
-                        recommendedData?.elementAt(index)?.mediaRecommendation;
+                    final recommendAnimeData = recommendedData
+                        ?.elementAt(index)
+                        ?.mediaRecommendation;
                     return Container(
                       width: 100,
                       margin: const EdgeInsets.only(left: 12),
@@ -61,10 +58,12 @@ class RecommendationWidget extends StatelessWidget {
                               onTap: () => context.pushNamed(
                                 AppRouteConstant.MediaScreen.name,
                                 pathParameters: {
-                                  'id':
-                                      (recommendAnimeData?.id ?? 0).toString(),
-                                  'title': recommendAnimeData
-                                          ?.title?.userPreferred ??
+                                  'id': (recommendAnimeData?.id ?? 0)
+                                      .toString(),
+                                  'title':
+                                      recommendAnimeData
+                                          ?.title
+                                          ?.userPreferred ??
                                       '',
                                 },
                               ),

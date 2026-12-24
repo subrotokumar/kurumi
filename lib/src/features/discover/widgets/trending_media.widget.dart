@@ -1,7 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/constants/anilist_constant.dart';
 import 'package:kurumi/src/features/discover/widgets/top_100_media.widget.dart';
@@ -11,9 +11,7 @@ import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/provider/provider.dart';
 
 class TrendingMedia extends StatelessWidget {
-  const TrendingMedia({
-    super.key,
-  });
+  const TrendingMedia({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +36,10 @@ class TrendingMedia extends StatelessWidget {
                 return SizedBox(
                   height: 160,
                   child: ListView.builder(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 5,
+                    ),
                     scrollDirection: Axis.horizontal,
                     itemCount: response?.data?.Page?.media?.length,
                     itemBuilder: (context, index) => Shimmer.fromColors(
@@ -47,10 +47,7 @@ class TrendingMedia extends StatelessWidget {
                       highlightColor: Colors.black12,
                       child: const Card(
                         margin: EdgeInsets.symmetric(horizontal: 5),
-                        child: SizedBox(
-                          height: 120,
-                          width: 100,
-                        ),
+                        child: SizedBox(height: 120, width: 100),
                       ),
                     ),
                   ),
@@ -59,12 +56,11 @@ class TrendingMedia extends StatelessWidget {
                 final data = response?.data?.Page?.media;
                 return Container(
                   height: 160,
-                  decoration: const BoxDecoration(boxShadow: [
-                    BoxShadow(
-                      color: Colors.black12,
-                      blurRadius: 20,
-                    )
-                  ]),
+                  decoration: const BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(color: Colors.black12, blurRadius: 20),
+                    ],
+                  ),
                   child: ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     scrollDirection: Axis.horizontal,
@@ -81,7 +77,8 @@ class TrendingMedia extends StatelessWidget {
                               pathParameters: {
                                 'id': (data?.elementAt(index)?.id ?? 0)
                                     .toString(),
-                                'title': data
+                                'title':
+                                    data
                                         ?.elementAt(index)
                                         ?.title
                                         ?.userPreferred ??
@@ -90,12 +87,14 @@ class TrendingMedia extends StatelessWidget {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(
-                                  discoverPageImageRadius),
+                                discoverPageImageRadius,
+                              ),
                               child: InkWell(
                                 child: CachedNetworkImage(
                                   height: 130,
                                   width: 100,
-                                  imageUrl: data
+                                  imageUrl:
+                                      data
                                           ?.elementAt(index)
                                           ?.coverImage
                                           ?.large ??

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class MovingMediaBanner extends StatefulWidget {
@@ -23,7 +23,7 @@ class _MovingMediaBannerState extends State<MovingMediaBanner> {
     init();
   }
 
-  init() async {
+  Future<void> init() async {
     await Future.delayed(500.milliseconds);
     scrollController.addListener(() {
       if (scrollController.position.atEdge) {
@@ -66,7 +66,8 @@ class _MovingMediaBannerState extends State<MovingMediaBanner> {
         imageUrl: widget.data?.bannerImage ?? '',
         fit: BoxFit.cover,
         errorWidget: (context, url, error) => CachedNetworkImage(
-          imageUrl: widget.data?.coverImage?.extraLarge ??
+          imageUrl:
+              widget.data?.coverImage?.extraLarge ??
               widget.data?.coverImage?.large ??
               widget.data?.coverImage?.medium ??
               '',

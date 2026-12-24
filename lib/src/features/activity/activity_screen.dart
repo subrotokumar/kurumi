@@ -1,6 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/features/airing_schedule/schedule_screen.dart';
 import 'package:kurumi/src/features/notifications/notification_screen.dart';
@@ -34,10 +34,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       child: PageView(
         physics: const NeverScrollableScrollPhysics(),
         controller: controller,
-        children: [
-          NotificationScreen(controller),
-          ScheduleScreen(controller),
-        ],
+        children: [NotificationScreen(controller), ScheduleScreen(controller)],
       ),
     );
   }

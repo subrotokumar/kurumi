@@ -1,9 +1,8 @@
 // ignore_for_file: implementation_imports, depend_on_referenced_packages, curly_braces_in_flow_control_structures
 
 import 'package:anilist/anilist.dart';
-import 'package:built_collection/src/list.dart' show BuiltList;
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/core.dart';
@@ -11,17 +10,15 @@ import 'package:kurumi/src/features/search_media/components/status_widget.dart';
 import 'package:kurumi/src/provider/provider.dart';
 
 class SearchedMediaListView extends ConsumerWidget {
-  const SearchedMediaListView({
-    super.key,
-    required this.response,
-  });
+  const SearchedMediaListView({super.key, required this.response});
 
   final BuiltList<GSearchAnimeQueryData_Page_media?>? response;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final showBottomSearchBar =
-        ref.watch(sharedfPrefProvider.notifier).bottomSearchBar;
+    final showBottomSearchBar = ref
+        .watch(sharedfPrefProvider.notifier)
+        .bottomSearchBar;
 
     final size = MediaQuery.of(context).size;
     return ListView.builder(
@@ -47,10 +44,7 @@ class SearchedMediaListView extends ConsumerWidget {
             borderRadius: BorderRadius.circular(8),
             child: Container(
               width: size.width,
-              margin: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 8,
-              ),
+              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               height: 120,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -73,9 +67,7 @@ class SearchedMediaListView extends ConsumerWidget {
                       ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: Colors.white24,
-                        ),
+                        border: Border.all(color: Colors.white24),
                       ),
                       child: Stack(
                         children: [
@@ -88,7 +80,9 @@ class SearchedMediaListView extends ConsumerWidget {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w500, fontSize: 16),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                ),
                               ),
                               const SizedBox(height: 5),
                               RichText(
@@ -104,8 +98,9 @@ class SearchedMediaListView extends ConsumerWidget {
                                       text: data?.format?.name != null
                                           ? ' • '
                                           : '',
-                                      style:
-                                          const TextStyle(color: Colors.grey),
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                      ),
                                     ),
                                     TextSpan(
                                       text: switch (data?.format) {
@@ -116,13 +111,15 @@ class SearchedMediaListView extends ConsumerWidget {
                                         _ =>
                                           '${data?.format?.name[0]}${data?.format?.name.substring(1).toLowerCase()}',
                                       },
-                                      style:
-                                          const TextStyle(color: Colors.orange),
+                                      style: const TextStyle(
+                                        color: Colors.orange,
+                                      ),
                                     ),
                                     TextSpan(
                                       text: data?.status != null ? ' • ' : '',
-                                      style:
-                                          const TextStyle(color: Colors.grey),
+                                      style: const TextStyle(
+                                        color: Colors.grey,
+                                      ),
                                     ),
                                     TextSpan(
                                       text: switch (data?.status) {
@@ -135,16 +132,19 @@ class SearchedMediaListView extends ConsumerWidget {
                                         _ => '',
                                       },
                                       style: TextStyle(
-                                          color: switch (data?.status) {
-                                        GMediaStatus.CANCELLED => Colors.yellow,
-                                        GMediaStatus.FINISHED => Colors.blue,
-                                        GMediaStatus.HIATUS =>
-                                          Colors.pinkAccent,
-                                        GMediaStatus.NOT_YET_RELEASED =>
-                                          Colors.orange,
-                                        GMediaStatus.RELEASING => Colors.green,
-                                        _ => kTransparentColor,
-                                      }),
+                                        color: switch (data?.status) {
+                                          GMediaStatus.CANCELLED =>
+                                            Colors.yellow,
+                                          GMediaStatus.FINISHED => Colors.blue,
+                                          GMediaStatus.HIATUS =>
+                                            Colors.pinkAccent,
+                                          GMediaStatus.NOT_YET_RELEASED =>
+                                            Colors.orange,
+                                          GMediaStatus.RELEASING =>
+                                            Colors.green,
+                                          _ => kTransparentColor,
+                                        },
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -158,14 +158,22 @@ class SearchedMediaListView extends ConsumerWidget {
                                       true)
                                     return Container();
                                   else if (data
-                                          ?.studios?.edges?.first?.node?.name ==
+                                          ?.studios
+                                          ?.edges
+                                          ?.first
+                                          ?.node
+                                          ?.name ==
                                       null)
                                     return Container();
                                   else {
                                     return Padding(
                                       padding: const EdgeInsets.only(top: 5),
                                       child: Text(
-                                        data?.studios?.edges?.first?.node
+                                        data
+                                                ?.studios
+                                                ?.edges
+                                                ?.first
+                                                ?.node
                                                 ?.name ??
                                             '',
                                         style: TextStyle(

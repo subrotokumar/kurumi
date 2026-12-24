@@ -1,5 +1,5 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/enum/enum.dart';
 import 'package:kurumi/src/core/routes/go_router.dart';
 import 'package:kurumi/src/core/themes/app_theme.dart';
@@ -28,8 +28,9 @@ class BottomSearchBar extends StatelessWidget {
       margin: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       decoration: BoxDecoration(
         color: AppTheme.background,
-        border:
-            const Border(top: BorderSide(color: Colors.white38, width: 0.8)),
+        border: const Border(
+          top: BorderSide(color: Colors.white38, width: 0.8),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -76,9 +77,10 @@ class BottomSearchBar extends StatelessWidget {
                 2 => Icons.filter_2_rounded,
                 3 => Icons.filter_3_rounded,
                 4 => Icons.filter_4_rounded,
-                _ => view.first == SearchView.LIST
-                    ? Icons.menu
-                    : Icons.grid_4x4_rounded,
+                _ =>
+                  view.first == SearchView.LIST
+                      ? Icons.menu
+                      : Icons.grid_4x4_rounded,
               },
               size: 25,
               color: mediaType.first == GMediaType.ANIME

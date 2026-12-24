@@ -1,16 +1,12 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/core.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class TrailerWidget extends StatelessWidget {
-  const TrailerWidget({
-    super.key,
-    required this.data,
-    required this.size,
-  });
+  const TrailerWidget({super.key, required this.data, required this.size});
 
   final GMediaDetailQueryData_Media? data;
   final Size size;
@@ -27,10 +23,7 @@ class TrailerWidget extends StatelessWidget {
           children: [
             Text(
               'Trailer',
-              style: Poppins(
-                fontSize: 20,
-                fontWeight: FontWeight.w500,
-              ),
+              style: Poppins(fontSize: 20, fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 16),
             Opacity(

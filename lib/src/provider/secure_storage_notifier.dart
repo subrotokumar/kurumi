@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -7,10 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 class SecureStorage {
   final FlutterSecureStorage? flutterSecureStorage;
   final String? accessToken;
-  const SecureStorage({
-    this.flutterSecureStorage,
-    this.accessToken,
-  });
+  const SecureStorage({this.flutterSecureStorage, this.accessToken});
 
   SecureStorage copyWith({
     FlutterSecureStorage? flutterSecureStorage,

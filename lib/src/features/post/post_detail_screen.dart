@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:anilist/anilist.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -8,7 +8,7 @@ import 'package:kurumi/src/common/error_screen.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/post/function/like_toggle.dart';
 import 'package:kurumi/src/provider/provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -67,10 +67,7 @@ class _State extends ConsumerState<PostDetailScreen> {
                       side: const BorderSide(color: Colors.white24, width: 0.5),
                     ),
                     onPressed: () => context.pop(),
-                    icon: Icon(
-                      PhosphorIcons.x(PhosphorIconsStyle.regular),
-                      size: 25.0,
-                    ),
+                    icon: Icon(PhosphorIconsRegular.x, size: 25.0),
                   ),
                 ),
                 Padding(
@@ -119,7 +116,7 @@ class _State extends ConsumerState<PostDetailScreen> {
                             ),
                           ),
                           Spacer(),
-                          Icon(PhosphorIcons.dotsThree()),
+                          Icon(PhosphorIcons.dotsThree),
                         ],
                       ),
                       Visibility(
@@ -387,7 +384,7 @@ class _State extends ConsumerState<PostDetailScreen> {
     );
   }
 
-  _buildSocialIconButton({
+  GestureDetector _buildSocialIconButton({
     required IconData icon,
     int? count,
     IconData? activeIcon,

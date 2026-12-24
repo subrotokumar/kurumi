@@ -1,13 +1,10 @@
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:kurumi/src/core/core.dart';
 
 class MediaDescription extends StatefulWidget {
-  const MediaDescription({
-    super.key,
-    required this.data,
-  });
+  const MediaDescription({super.key, required this.data});
 
   final GMediaDetailQueryData_Media? data;
 
@@ -27,10 +24,7 @@ class _MediaDescriptionState extends State<MediaDescription> {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                'SUMMARY',
-                style: Poppins(color: Colors.white60),
-              ),
+              child: Text('SUMMARY', style: Poppins(color: Colors.white60)),
             ),
             const Gap(20),
             Text(

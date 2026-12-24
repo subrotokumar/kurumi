@@ -1,7 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:anilist/anilist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +9,7 @@ import 'package:hive/hive.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/core/enum/enum.dart';
 import 'package:kurumi/src/provider/provider.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class GeneralSettingSection extends StatefulWidget {
   const GeneralSettingSection({super.key});
@@ -29,10 +29,7 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
       title: const ListTile(
         leading: Text(
           ' General',
-          style: TextStyle(
-            fontWeight: FontWeight.w400,
-            fontSize: 18,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w400, fontSize: 18),
         ),
       ),
       children: [
@@ -47,12 +44,15 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                 var v = value.getString('DefaultDiscoverPage') ?? 'ANIME';
                 var type = v == 'ANIME' ? GMediaType.ANIME : GMediaType.MANGA;
                 return Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   child: ListTile(
                     tileColor: const Color(0xff25232a),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                     leading: const Text(
                       'Default Discover Page',
@@ -64,7 +64,9 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                     trailing: SegmentedButton(
                       onSelectionChanged: (v) async {
                         await value.setString(
-                            'DefaultDiscoverPage', v.first.name);
+                          'DefaultDiscoverPage',
+                          v.first.name,
+                        );
                         //print('$c ${v.first.name}');
                         setState(() {});
                       },
@@ -72,7 +74,7 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                       multiSelectionEnabled: false,
                       showSelectedIcon: false,
                       style: ButtonStyle(
-                        shape: MaterialStateProperty.all(
+                        shape: WidgetStateProperty.all(
                           RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -107,14 +109,12 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
               child: ListTile(
                 tileColor: const Color(0xff25232a),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: const Text(
                   'Default Search View',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
                 ),
                 trailing: SegmentedButton(
                   onSelectionChanged: (v) async {
@@ -125,7 +125,7 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                   multiSelectionEnabled: false,
                   showSelectedIcon: false,
                   style: ButtonStyle(
-                    shape: MaterialStateProperty.all(
+                    shape: WidgetStateProperty.all(
                       RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -133,14 +133,8 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                     visualDensity: const VisualDensity(vertical: -3),
                   ),
                   segments: const [
-                    ButtonSegment(
-                      value: SearchView.LIST,
-                      label: Text('LIST'),
-                    ),
-                    ButtonSegment(
-                      value: SearchView.GRID,
-                      label: Text('GRID'),
-                    ),
+                    ButtonSegment(value: SearchView.LIST, label: Text('LIST')),
+                    ButtonSegment(value: SearchView.GRID, label: Text('GRID')),
                   ],
                   selected: {view},
                 ),
@@ -158,14 +152,12 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
               child: ListTile(
                 tileColor: const Color(0xff25232a),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: const Text(
                   'Display Score on Medialist',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
                 ),
                 trailing: Switch(
                   value: vv,
@@ -188,14 +180,12 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
               child: ListTile(
                 tileColor: const Color(0xff25232a),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: const Text(
                   'Banner Animation',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
                 ),
                 trailing: Switch(
                   value: vv,
@@ -218,14 +208,12 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
               child: ListTile(
                 tileColor: const Color(0xff25232a),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: const Text(
                   'Transition Animation',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
                 ),
                 trailing: Switch(
                   value: vv,
@@ -247,14 +235,12 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
               child: ListTile(
                 tileColor: const Color(0xff25232a),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                 leading: const Text(
                   'Bottom Search Bar',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
                 ),
                 trailing: Switch(
                   value: vv,
@@ -278,7 +264,8 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                   ListTile(
                     tileColor: const Color(0xff25232a),
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                     leading: const Text(
                       'Clear Cache',
@@ -296,7 +283,7 @@ class _GeneralSettingSectionState extends State<GeneralSettingSection> {
                       },
                       icon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Icon(PhosphorIcons.trash()),
+                        child: Icon(PhosphorIcons.trash),
                       ),
                     ),
                   ),

@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:kurumi/src/core/core.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:html_unescape/html_unescape.dart';
@@ -907,12 +907,12 @@ class _RichLinkCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (type == RichLinkType.anilist) {
-          String _url = url;
-          _url = _url.replaceAll("https://anilist.co", "");
-          if (RegExp(r'\d$').hasMatch(url)) {
-            _url += "kurumi";
+          String urlx = url;
+          urlx = urlx.replaceAll("https://anilist.co", "");
+          if (RegExp(r'\d$').hasMatch(urlx)) {
+            urlx += "kurumi";
           }
-          context.push(_url);
+          context.push(urlx);
         } else {
           launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
         }
@@ -1257,7 +1257,7 @@ class AniListRenderer extends StatelessWidget {
                         child: Visibility(
                           visible: !loading,
                           replacement: Icon(
-                            PhosphorIcons.spinner(),
+                            PhosphorIcons.spinner,
                             size: 44,
                           ).animate(onComplete: (c) => c.repeat()).rotate(),
                           child: Row(
@@ -1270,7 +1270,7 @@ class AniListRenderer extends StatelessWidget {
                                   await saveImageToGallery(context, node.url);
                                   updateState(() => loading = false);
                                 },
-                                icon: Icon(PhosphorIcons.download()),
+                                icon: Icon(PhosphorIcons.download),
                               ),
                               IconButton(
                                 onPressed: () async {
@@ -1278,11 +1278,11 @@ class AniListRenderer extends StatelessWidget {
                                   await shareImage(context, node.url);
                                   updateState(() => loading = false);
                                 },
-                                icon: Icon(PhosphorIcons.shareFat()),
+                                icon: Icon(PhosphorIcons.shareFat),
                               ),
                               IconButton(
                                 onPressed: () => context.pop(),
-                                icon: Icon(PhosphorIcons.x()),
+                                icon: Icon(PhosphorIcons.x),
                               ),
                             ],
                           ).animate().scaleX(),

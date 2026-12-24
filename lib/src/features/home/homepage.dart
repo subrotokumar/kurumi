@@ -1,8 +1,8 @@
 import 'dart:async';
-
+import 'package:flutter/services.dart';
 import 'package:anilist/anilist.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -167,17 +167,21 @@ class _HomePageState extends ConsumerState<HomePage> {
         );
         return true;
       },
-      child: WillPopScope(
-        onWillPop: () async {
-          DateTime now = DateTime.now();
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+
+          final now = DateTime.now();
           if (currentBackPressTime == null ||
               now.difference(currentBackPressTime!) >
                   const Duration(seconds: 2)) {
             currentBackPressTime = now;
             showSnackBar(context, 'Press back button again to exit');
-            return false;
+            return;
           }
-          return true;
+
+          SystemNavigator.pop();
         },
         child: UpgradeAlert(
           child: Scaffold(

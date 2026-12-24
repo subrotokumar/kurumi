@@ -1,15 +1,13 @@
-import 'dart:math';
-
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/core/themes/app_theme.dart';
 import 'package:kurumi/src/core/utils/utils.functions.dart';
 import 'package:gap/gap.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class ReviewScreen extends ConsumerWidget {
   const ReviewScreen({required this.id, required this.reviewData, super.key});
@@ -240,7 +238,7 @@ class ReviewScreen extends ConsumerWidget {
                         ),
                         onPressed: () => context.pop(),
                         icon: Icon(
-                          PhosphorIcons.caretLeft(),
+                          PhosphorIcons.caretLeft,
                           size: 25,
                           shadows: [Shadow(color: Colors.black, blurRadius: 5)],
                         ),

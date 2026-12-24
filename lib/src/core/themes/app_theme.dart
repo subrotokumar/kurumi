@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: constant_identifier_names
+
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
@@ -11,8 +13,6 @@ class AppTheme {
   static Color secondaryColor = const Color(0xff15161b);
 }
 
-// ignore: constant_identifier_names
 const Inter = GoogleFonts.inter;
-// ignore: constant_identifier_names
 const Poppins = GoogleFonts.poppins;
 const Anton = GoogleFonts.anton;

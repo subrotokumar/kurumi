@@ -1,3 +1,5 @@
+// ignore_for_file: unintended_html_in_doc_comment
+
 import 'package:html_unescape/html_unescape.dart';
 
 /// Converts AniList activity text into well-formed standard Markdown.
@@ -61,7 +63,7 @@ String anilistToMarkdown(String input) {
       caseSensitive: false,
       dotAll: true,
     ),
-    (m) => m.group(1)!.trim().split('\n').map((l) => '> $l').join('\n') + '\n',
+    (m) => '${m.group(1)!.trim().split('\n').map((l) => '> $l').join('\n')}\n',
   );
 
   // <div rel="spoiler">…</div> → ~!…!~

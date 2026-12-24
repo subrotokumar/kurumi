@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:kurumi/src/core/utils/utils.functions.dart';
 
@@ -30,12 +30,7 @@ class InfoTile extends StatelessWidget {
         children: [
           SizedBox(
             width: 120,
-            child: Text(
-              str1,
-              style: const TextStyle(
-                fontSize: 13,
-              ),
-            ),
+            child: Text(str1, style: const TextStyle(fontSize: 13)),
           ),
           Expanded(
             child: GestureDetector(
@@ -62,11 +57,7 @@ class InfoTile extends StatelessWidget {
                       },
                     ),
                   ),
-                  if (copy)
-                    const Icon(
-                      Icons.copy,
-                      size: 12,
-                    ),
+                  if (copy) const Icon(Icons.copy, size: 12),
                 ],
               ),
             ),

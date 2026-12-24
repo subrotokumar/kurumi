@@ -1,6 +1,6 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
@@ -80,7 +80,9 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                             "Anime",
                             textAlign: TextAlign.center,
                             style: Poppins(
-                                fontSize: 13, fontWeight: FontWeight.w500),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                         Flexible(
@@ -90,7 +92,9 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                             "Manga",
                             textAlign: TextAlign.center,
                             style: Poppins(
-                                fontSize: 13, fontWeight: FontWeight.w500),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ],
@@ -100,9 +104,9 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                       shrinkWrap: true,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 10,
-                      ),
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 10,
+                          ),
                       children: [
                         GestureDetector(
                           onTap: () => widget.tabController.animateTo(
@@ -116,15 +120,15 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                               padding: const EdgeInsets.all(8),
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 8,
-                                mainAxisSpacing: 8,
-                                childAspectRatio: 1,
-                              ),
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 8,
+                                    mainAxisSpacing: 8,
+                                    childAspectRatio: 1,
+                                  ),
                               itemCount: animeCount > 4 ? 4 : animeCount,
                               itemBuilder: (context, index) {
-                                final imageUrl = widget
-                                        .data?.favourites?.anime?.nodes
+                                final imageUrl =
+                                    widget.data?.favourites?.anime?.nodes
                                         ?.elementAt(index)
                                         ?.coverImage
                                         ?.large ??
@@ -159,15 +163,15 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                               padding: const EdgeInsets.all(8),
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 8,
-                                mainAxisSpacing: 8,
-                                childAspectRatio: 1,
-                              ),
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 8,
+                                    mainAxisSpacing: 8,
+                                    childAspectRatio: 1,
+                                  ),
                               itemCount: mangaCount > 4 ? 4 : mangaCount,
                               itemBuilder: (context, index) {
-                                final imageUrl = widget
-                                        .data?.favourites?.manga?.nodes
+                                final imageUrl =
+                                    widget.data?.favourites?.manga?.nodes
                                         ?.elementAt(index)
                                         ?.coverImage
                                         ?.large ??
@@ -213,7 +217,9 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                           "Character",
                           textAlign: TextAlign.center,
                           style: Poppins(
-                              fontSize: 13, fontWeight: FontWeight.w500),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         Container(
                           margin: const EdgeInsets.symmetric(vertical: 8),
@@ -221,15 +227,20 @@ class _OverviewSectionState extends ConsumerState<OverviewSection> {
                           child: ListView.separated(
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             shrinkWrap: true,
-                            itemCount:
-                                characterCount > (w ~/ 68) ? (w ~/ 68) : 0,
+                            itemCount: characterCount > (w ~/ 68)
+                                ? (w ~/ 68)
+                                : 0,
                             scrollDirection: Axis.horizontal,
                             separatorBuilder: (context, index) => const Gap(8),
                             itemBuilder: (context, index) {
                               final data = widget
-                                  .data?.favourites?.characters?.nodes
+                                  .data
+                                  ?.favourites
+                                  ?.characters
+                                  ?.nodes
                                   ?.elementAt(index);
-                              final imageUrl = data?.image?.large ??
+                              final imageUrl =
+                                  data?.image?.large ??
                                   data?.image?.medium ??
                                   '';
                               return ClipRRect(
@@ -304,7 +315,7 @@ class _ActivityHistoryState extends ConsumerState<ActivityHistory> {
     setState(() {
       showText =
           ref.read(sharedfPrefProvider)?.getBool("ActivityHistory/showText") ??
-              showText;
+          showText;
     });
   }
 
@@ -333,11 +344,8 @@ class _ActivityHistoryState extends ConsumerState<ActivityHistory> {
               ),
               Transform.scale(
                 scale: 0.7,
-                child: Switch(
-                  value: showText,
-                  onChanged: voidToggle,
-                ),
-              )
+                child: Switch(value: showText, onChanged: voidToggle),
+              ),
             ],
           ),
           const Gap(20),

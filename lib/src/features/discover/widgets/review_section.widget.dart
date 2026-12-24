@@ -5,7 +5,7 @@ import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/core/themes/app_theme.dart';
@@ -28,9 +28,7 @@ class ReviewSection extends StatelessWidget {
           final type = ref.watch(discoverTabProvider);
           return Operation(
             client: client!,
-            operationRequest: GReviewQueryReq(
-              (b) => b..vars.type = type,
-            ),
+            operationRequest: GReviewQueryReq((b) => b..vars.type = type),
             builder: (context, response, error) {
               if (response == null || response.loading) {
                 return LoadingWidget;
@@ -67,17 +65,17 @@ class ReviewSection extends StatelessWidget {
                             child: CachedNetworkImage(
                               imageUrl:
                                   data?.elementAt(index)?.media?.bannerImage ??
-                                      data
-                                          ?.elementAt(index)
-                                          ?.media
-                                          ?.coverImage
-                                          ?.large ??
-                                      data
-                                          ?.elementAt(index)
-                                          ?.media
-                                          ?.coverImage
-                                          ?.extraLarge ??
-                                      '',
+                                  data
+                                      ?.elementAt(index)
+                                      ?.media
+                                      ?.coverImage
+                                      ?.large ??
+                                  data
+                                      ?.elementAt(index)
+                                      ?.media
+                                      ?.coverImage
+                                      ?.extraLarge ??
+                                  '',
                               height: 280,
                               width: size.width,
                               fit: BoxFit.cover,
@@ -105,113 +103,112 @@ class ReviewSection extends StatelessWidget {
                           Positioned.fill(
                             child: Center(
                               child: Container(
-                                  height: 160,
-                                  width: size.width * 0.85,
-                                  margin: const EdgeInsets.symmetric(
-                                    vertical: 20,
-                                    horizontal: 20,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(5),
-                                    color: Colors.black54,
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        color: Colors.black45,
-                                        blurRadius: 10,
-                                        offset: Offset(5, 5),
-                                      )
-                                    ],
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius:
-                                            const BorderRadius.horizontal(
-                                          left: Radius.circular(5),
-                                        ),
-                                        child: CachedNetworkImage(
-                                          imageUrl: data
-                                                  ?.elementAt(index)
-                                                  ?.media
-                                                  ?.coverImage
-                                                  ?.large ??
-                                              '',
-                                          width: 110,
-                                          height: 160,
-                                          fit: BoxFit.cover,
-                                          errorWidget: (context, url, error) =>
-                                              Container(),
-                                        ),
+                                height: 160,
+                                width: size.width * 0.85,
+                                margin: const EdgeInsets.symmetric(
+                                  vertical: 20,
+                                  horizontal: 20,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  color: Colors.black54,
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Colors.black45,
+                                      blurRadius: 10,
+                                      offset: Offset(5, 5),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius:
+                                          const BorderRadius.horizontal(
+                                            left: Radius.circular(5),
+                                          ),
+                                      child: CachedNetworkImage(
+                                        imageUrl:
+                                            data
+                                                ?.elementAt(index)
+                                                ?.media
+                                                ?.coverImage
+                                                ?.large ??
+                                            '',
+                                        width: 110,
+                                        height: 160,
+                                        fit: BoxFit.cover,
+                                        errorWidget: (context, url, error) =>
+                                            Container(),
                                       ),
-                                      Flexible(
-                                        child: Container(
-                                          padding: const EdgeInsets.all(10),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                data
-                                                        ?.elementAt(index)
-                                                        ?.media
-                                                        ?.title
-                                                        ?.userPreferred ??
-                                                    '',
-                                                overflow: TextOverflow.ellipsis,
-                                                maxLines: 1,
-                                                style: TextStyle(
-                                                  color: (index & 1 == 0)
-                                                      ? Colors.blue.shade200
-                                                      : Colors.green.shade200,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 16,
-                                                ),
+                                    ),
+                                    Flexible(
+                                      child: Container(
+                                        padding: const EdgeInsets.all(10),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              data
+                                                      ?.elementAt(index)
+                                                      ?.media
+                                                      ?.title
+                                                      ?.userPreferred ??
+                                                  '',
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 1,
+                                              style: TextStyle(
+                                                color: (index & 1 == 0)
+                                                    ? Colors.blue.shade200
+                                                    : Colors.green.shade200,
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 16,
                                               ),
-                                              Text(
-                                                data
-                                                        ?.elementAt(index)
-                                                        ?.summary ??
-                                                    '',
-                                                textAlign: TextAlign.start,
-                                                overflow: TextOverflow.ellipsis,
-                                                maxLines: 4,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w400,
-                                                  fontSize: 13,
-                                                ),
+                                            ),
+                                            Text(
+                                              data?.elementAt(index)?.summary ??
+                                                  '',
+                                              textAlign: TextAlign.start,
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 4,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 13,
                                               ),
-                                              const Spacer(),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  const Icon(
-                                                    Icons.thumb_up_alt,
+                                            ),
+                                            const Spacer(),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                const Icon(
+                                                  Icons.thumb_up_alt,
+                                                  color: Colors.white70,
+                                                ),
+                                                const SizedBox(width: 6),
+                                                Text(
+                                                  '${data?.elementAt(index)?.rating ?? 0}',
+                                                  style: const TextStyle(
+                                                    fontSize: 15,
+                                                    fontWeight: FontWeight.w400,
                                                     color: Colors.white70,
                                                   ),
-                                                  const SizedBox(width: 6),
-                                                  Text(
-                                                    '${data?.elementAt(index)?.rating ?? 0}',
-                                                    style: const TextStyle(
-                                                      fontSize: 15,
-                                                      fontWeight:
-                                                          FontWeight.w400,
-                                                      color: Colors.white70,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(width: 6),
-                                                ],
-                                              )
-                                            ],
-                                          ),
+                                                ),
+                                                const SizedBox(width: 6),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    ],
-                                  )),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
-                          )
+                          ),
                         ],
                       ),
                     ),
@@ -246,11 +243,7 @@ class ReviewSection extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Colors.transparent,
-            Colors.black38,
-            Colors.transparent,
-          ],
+          colors: [Colors.transparent, Colors.black38, Colors.transparent],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),

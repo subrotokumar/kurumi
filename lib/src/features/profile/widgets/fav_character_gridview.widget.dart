@@ -1,7 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ferry/ferry.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/core/utils/utils.functions.dart';
@@ -40,23 +40,26 @@ class FavCharacterGridView extends StatelessWidget {
         itemCount: itemCount,
         itemBuilder: (context, index) {
           if (index == itemCount - 1 && paginate) {
-            return Consumer(builder: (context, ref, child) {
-              return ShowMoreWidget(
-                onPressed: () {
-                  ref.read(pageIndicator.notifier).state = 2;
-                  context.pushNamed(
-                    AppRouteConstant.FavAnimeScreen.name,
-                    pathParameters: {
-                      'username': response?.data?.Viewer?.name ??
-                          response?.data?.Viewer?.name ??
-                          'profile',
-                    },
-                    extra: 2,
-                  );
-                },
-                response: response,
-              );
-            });
+            return Consumer(
+              builder: (context, ref, child) {
+                return ShowMoreWidget(
+                  onPressed: () {
+                    ref.read(pageIndicator.notifier).state = 2;
+                    context.pushNamed(
+                      AppRouteConstant.FavAnimeScreen.name,
+                      pathParameters: {
+                        'username':
+                            response?.data?.Viewer?.name ??
+                            response?.data?.Viewer?.name ??
+                            'profile',
+                      },
+                      extra: 2,
+                    );
+                  },
+                  response: response,
+                );
+              },
+            );
           } else {
             final data = response?.data?.Viewer?.favourites?.characters?.nodes
                 ?.elementAt(index);

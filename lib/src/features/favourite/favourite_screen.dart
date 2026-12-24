@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/core/themes/app_theme.dart';
 import 'package:kurumi/src/features/favourite/widgets/fav_anime_tab.dart';
@@ -22,8 +22,11 @@ class _FavAnimeScreenState extends ConsumerState<FavAnimeScreen>
 
   @override
   void initState() {
-    tabController =
-        TabController(length: 3, vsync: this, initialIndex: widget.index);
+    tabController = TabController(
+      length: 3,
+      vsync: this,
+      initialIndex: widget.index,
+    );
     super.initState();
   }
 
@@ -42,7 +45,7 @@ class _FavAnimeScreenState extends ConsumerState<FavAnimeScreen>
         Consumer(
           builder: (context, ref, child) =>
               Text(['Anime', 'Manga', 'Characters'][ref.watch(pageIndicator)]),
-        )
+        ),
       ],
     ),
     backgroundColor: AppTheme.background,
@@ -58,10 +61,7 @@ class _FavAnimeScreenState extends ConsumerState<FavAnimeScreen>
         onTap: (value) => ref.read(pageIndicator.notifier).state = value,
         controller: tabController,
         tabs: const [
-          Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Icon(CupertinoIcons.tv),
-          ),
+          Padding(padding: EdgeInsets.all(8.0), child: Icon(CupertinoIcons.tv)),
           Padding(
             padding: EdgeInsets.all(8.0),
             child: Icon(CupertinoIcons.book),

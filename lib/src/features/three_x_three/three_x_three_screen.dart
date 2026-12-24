@@ -3,16 +3,16 @@ import 'dart:ui';
 import 'package:anilist/anilist.dart';
 import 'package:ferry_flutter/ferry_flutter.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/core.dart';
 import 'package:kurumi/src/features/new_media_description/function/share_media.dart';
 import 'package:kurumi/src/provider/provider.dart';
 import 'package:reorderable_grid_view/reorderable_grid_view.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:screenshot/screenshot.dart';
 
 class ThreeXThreeScreen extends ConsumerStatefulWidget {
@@ -126,7 +126,7 @@ class _ThreeXThreeScreenState extends ConsumerState<ThreeXThreeScreen> {
             child: Row(
               children: [
                 const Gap(12),
-                Icon(PhosphorIcons.caretLeft()),
+                Icon(PhosphorIcons.caretLeft),
                 const Gap(10),
                 Text(
                   '3x3',
@@ -146,7 +146,7 @@ class _ThreeXThreeScreenState extends ConsumerState<ThreeXThreeScreen> {
                 await saveList();
                 setState(() {});
               },
-              icon: Icon(PhosphorIcons.trashSimple()),
+              icon: Icon(PhosphorIcons.trashSimple),
             ),
             IconButton(
               onPressed: () => shareMedia(
@@ -155,7 +155,7 @@ class _ThreeXThreeScreenState extends ConsumerState<ThreeXThreeScreen> {
                 shareTitle: "",
                 shareSubject: "Kurumi",
               ),
-              icon: Icon(PhosphorIcons.shareFat()),
+              icon: Icon(PhosphorIcons.shareFat),
             ),
             const Gap(8),
           ],
@@ -227,7 +227,7 @@ class _ThreeXThreeScreenState extends ConsumerState<ThreeXThreeScreen> {
                                           color: kBlackColor.withValues(
                                             alpha: 0.3,
                                           ),
-                                          child: Icon(PhosphorIcons.plus()),
+                                          child: Icon(PhosphorIcons.plus),
                                         ),
                                   ),
                                 ),
@@ -327,7 +327,7 @@ class _ThreeXThreeBuilderScreenState extends State<ThreeXThreeBuilderScreen> {
                   onSubmitted: (v) => setState(() {}),
                   suffix: Padding(
                     padding: const EdgeInsets.only(right: 10),
-                    child: Icon(PhosphorIcons.magnifyingGlass()),
+                    child: Icon(PhosphorIcons.magnifyingGlass),
                   ),
                 ),
                 const Gap(20),
