@@ -29,7 +29,7 @@ class _BannerWidgetState extends ConsumerState<BannerWidget> {
         final type = ref.watch(discoverTabProvider);
         return SizedBox(
           height: size.height,
-          width: size.width,
+          width: size.width.floorToDouble(),
           child: Operation(
             client: client ?? initClient(),
             operationRequest: GDiscoverMediaReq(

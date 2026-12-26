@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:anilist/anilist.dart';
+import 'package:kurumi/src/core/constants/properties.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kurumi/src/core/assets/assets.dart';
 import 'package:logger/logger.dart';
@@ -48,7 +49,10 @@ void showSnackBar(
   );
 }
 
-final log = Logger(filter: ProductionFilter());
+final log = Logger(
+  level: kDebugModel ? Level.all : Level.off,
+  filter: ProductionFilter(),
+);
 
 String validMarkdown(String? markdown) {
   if (markdown == null) return '';

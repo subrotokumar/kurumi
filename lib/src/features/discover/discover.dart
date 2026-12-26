@@ -225,58 +225,58 @@ class SubTabWidget extends StatelessWidget {
                     ),
                   ),
                   Gap(optionGap),
-                  Card(
-                    color: color[3].withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      // side: BorderSide(color: color[3], width: 0.5),
-                    ),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(10),
-                      onTap: () {
-                        HapticFeedback.mediumImpact();
-                        context.pushNamed(
-                          AppRouteConstant.ACTIVITY.name,
-                          extra: 0,
-                        );
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(6.0),
-                        child: Icon(
-                          PhosphorIconsBold.notification,
-                          size: iconWidth,
-                          color: Colors.white.withValues(alpha: .9),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Gap(optionGap),
-                  Card(
-                    color: color[2].withValues(alpha: 0.4),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                      // side: BorderSide(color: color[2], width: 0.5),
-                    ),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(10),
-                      onTap: () {
-                        HapticFeedback.mediumImpact();
-                        context.pushNamed(
-                          AppRouteConstant.ACTIVITY.name,
-                          extra: 1,
-                        );
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(6.0),
-                        child: Icon(
-                          PhosphorIconsBold.calendar,
-                          size: iconWidth,
-                          color: Colors.white.withValues(alpha: 0.9),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Gap(optionGap),
+                  // Card(
+                  //   color: color[3].withValues(alpha: 0.4),
+                  //   shape: RoundedRectangleBorder(
+                  //     borderRadius: BorderRadius.circular(10),
+                  //     // side: BorderSide(color: color[3], width: 0.5),
+                  //   ),
+                  //   child: InkWell(
+                  //     borderRadius: BorderRadius.circular(10),
+                  //     onTap: () {
+                  //       HapticFeedback.mediumImpact();
+                  //       context.pushNamed(
+                  //         AppRouteConstant.ACTIVITY.name,
+                  //         extra: 0,
+                  //       );
+                  //     },
+                  //     child: Padding(
+                  //       padding: const EdgeInsets.all(6.0),
+                  //       child: Icon(
+                  //         PhosphorIconsBold.notification,
+                  //         size: iconWidth,
+                  //         color: Colors.white.withValues(alpha: .9),
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                  // Gap(optionGap),
+                  // Card(
+                  //   color: color[2].withValues(alpha: 0.4),
+                  //   shape: RoundedRectangleBorder(
+                  //     borderRadius: BorderRadius.circular(8),
+                  //     // side: BorderSide(color: color[2], width: 0.5),
+                  //   ),
+                  //   child: InkWell(
+                  //     borderRadius: BorderRadius.circular(10),
+                  //     onTap: () {
+                  //       HapticFeedback.mediumImpact();
+                  //       context.pushNamed(
+                  //         AppRouteConstant.ACTIVITY.name,
+                  //         extra: 1,
+                  //       );
+                  //     },
+                  //     child: Padding(
+                  //       padding: const EdgeInsets.all(6.0),
+                  //       child: Icon(
+                  //         PhosphorIconsBold.calendar,
+                  //         size: iconWidth,
+                  //         color: Colors.white.withValues(alpha: 0.9),
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                  // Gap(optionGap),
                   Card(
                     color: color[1].withValues(alpha: 0.4),
                     shape: RoundedRectangleBorder(

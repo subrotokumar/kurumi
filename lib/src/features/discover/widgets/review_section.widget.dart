@@ -21,7 +21,7 @@ class ReviewSection extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
       height: 320,
-      width: size.width,
+      width: size.width.floorToDouble(),
       child: Consumer(
         builder: (context, ref, child) {
           final client = ref.watch(clientProvider);

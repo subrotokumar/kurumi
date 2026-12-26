@@ -127,6 +127,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     await Future.delayed(2.seconds);
     if (pref.getBool('whatsnew@$kVersion') != true) {
       if (!context.mounted) return;
+      if (kChanges.isEmpty) return;
       showModalBottomSheet(
         context: context,
         backgroundColor: kTransparentColor,

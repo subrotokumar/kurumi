@@ -440,7 +440,9 @@ class _MediaListBuilderWidgetState extends State<MediaListBuilderWidget> {
                                               mainAxisSize: MainAxisSize.max,
                                               children: [
                                                 Container(
-                                                  width: 55,
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                  ),
                                                   decoration: BoxDecoration(
                                                     color: Colors.white10,
                                                     border: const Border(

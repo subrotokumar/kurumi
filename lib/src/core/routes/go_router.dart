@@ -1,6 +1,7 @@
 import 'package:anilist/anilist.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kurumi/src/common/error_screen.dart';
+import 'package:kurumi/src/core/constants/properties.dart';
 import 'package:kurumi/src/core/routes/router.dart';
 import 'package:kurumi/src/core/utils/utils.functions.dart';
 import 'package:kurumi/src/features/activity/activity_screen.dart';
@@ -28,7 +29,7 @@ export 'package:go_router/go_router.dart';
 
 final router = Provider<GoRouter>(
   (ref) => GoRouter(
-    debugLogDiagnostics: true,
+    debugLogDiagnostics: kDebugModel,
     routes: [
       GoRoute(
         name: 'nativeSplash',
